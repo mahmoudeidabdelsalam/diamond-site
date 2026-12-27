@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DIAMOND Football Academy public website
 
-## Getting Started
+This is the existing Next.js public website for the DIAMOND Football Academy. It connects to the WordPress WPGraphQL API and supports Arabic RTL and English LTR routes.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Copy `.env.example` to `.env.local` and set local/production endpoints for standard Next.js:
+
+```dotenv
+WORDPRESS_GRAPHQL_URL=https://positive-lightgoldenrodyellow-peafowl-05.hostingersite.com/graphql
+PUBLIC_SITE_URL=http://127.0.0.1:4173
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Routes
 
-## Learn More
+- `/` and `/ar`
+- `/about` and `/ar/about`
+- `/programs` and `/ar/programs`
+- `/coaches` and `/ar/coaches`
+- `/gallery` and `/ar/gallery`
+- `/news` and `/ar/news`
+- `/contact` and `/ar/contact`
+- `/player-registration` and `/ar/player-registration`
 
-To learn more about Next.js, take a look at the following resources:
+`/en` and `/en/*` compatibility routes redirect to the equivalent English route.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+English and Arabic content is read from the matching bilingual WordPress ACF fields. Static interface labels are centralized in `src/lib/translations.ts`. Extracted PDF visuals are organized in `public/images/`; see [`../diamond-wp/project-docs/PDF-DESIGN-MAPPING.md`](../diamond-wp/project-docs/PDF-DESIGN-MAPPING.md) for page/source mappings and content caveats.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Validation
 
-## Deploy on Vercel
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run build:vinext
+npm run start:vinext
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Do not run `npm run deploy:vinext` until Cloudflare deployment is explicitly approved.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Cloudflare environment
+
+Set `WORDPRESS_GRAPHQL_URL` to the hosted WordPress GraphQL endpoint and `PUBLIC_SITE_URL` to the public frontend URL. The deployed production values are the Hostinger GraphQL endpoint and `https://diamond-fa.mahmoudeid.workers.dev`. See `project-docs/FRONTEND-IMPLEMENTATION.md` and `project-docs/DEPLOYMENT.md` in the WordPress project for architecture and deployment details.
